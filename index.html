@@ -47,6 +47,59 @@
 
 .ai-metrics strong{font-size:19px;line-height:1.35;letter-spacing:-.02em}.ai-platform{margin-top:22px}.ai-platform p+p{margin-top:14px}@media print{.ai-metrics strong{font-size:12px}.ai-platform{break-inside:auto}}
 </style>
+<style>
+
+/* Resume typography and print layout */
+body{background:#eeefeb;color:#181818;font:16px/1.5 Georgia,"Times New Roman",serif}
+body:before,.hero-side,.number{display:none}
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--fg:#181818;--muted:#343434;--soft:#4d4d4d;--line:#b5b5b5;--accent:#234768}
+.wrap{max-width:880px;background:#fff;padding:0 clamp(19px,5vw,60px)}
+.topbar{position:static;flex-wrap:wrap;gap:10px;background:#fff;box-shadow:none}
+.topbar .mark{display:none}
+.hero{display:block;text-align:center;padding:30px 0 16px}
+.hero h1{font:700 clamp(27px,5vw,38px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:0;color:#181818;margin:0 0 6px}
+.cv-focus{font-weight:700;margin:0 0 5px}
+.cv-contact{margin:0 0 10px}
+.cv-contact a{color:inherit;text-decoration:underline}
+.hero .lead{font-size:1rem;color:#343434;margin:0 auto 12px}
+.actions{justify-content:center}
+.btn,.btn.primary,.lang-switch{background:#fff;color:#181818;border:1px solid #999;box-shadow:none}
+.section{padding:16px 0;border:0}
+.head{margin-bottom:10px;border-bottom:1px solid #333;padding-bottom:3px}
+h2{font-size:20px;letter-spacing:0}
+h3{letter-spacing:0}
+.specialties,.projects,.skills,.edu,.ai-metrics,.timeline{display:block}
+.tile,.project,.skillgroup,.study,.ai-metrics>div,.job,.contact{min-height:0;background:none;border:0;border-radius:0;box-shadow:none;padding:5px 0;margin:0}
+.tile h3,.project h3,.job h3{margin:0}
+.job{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+.job::before,.timeline::before{content:none}
+.job .meta{margin:0;color:#343434;white-space:nowrap}
+.cv-bullets{grid-column:1/-1;margin:4px 0 7px;padding-left:22px}
+.cv-bullets li+li{margin-top:2px}
+.chip{background:none;border:0;padding:0 5px 0 0;color:#343434}
+@media(max-width:560px){.job{display:block}}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.3}
+  .topbar,.actions,.footer,.hero-side,#especialidades,#ia,#proyectos,#contacto{display:none!important}
+  .wrap{padding:0;max-width:none}
+  main{padding:0}
+  .hero{padding:0 0 4pt}
+  .hero h1{font-size:23pt;color:#000}
+  .hero .lead{font-size:10.5pt;color:#000;margin-bottom:4pt}
+  .section{padding:4pt 0;border:0}
+  .head{margin-bottom:4pt;break-after:avoid}
+  h2{font-size:13pt}
+  .job{padding:2pt 0;break-inside:avoid}
+  .cv-bullets{margin:2pt 0 4pt}
+  .skillgroup,.study{padding:1pt 0}
+  .skillgroup h3{display:inline;font-size:inherit;margin:0 4pt 0 0}
+  .chips{display:inline}
+  .chip{display:inline;font-size:inherit;color:#000}
+  .study strong{display:inline;margin-right:5pt}
+  .study span,.job .meta{color:#000}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -56,12 +109,15 @@
 </header>
 <section aria-labelledby="hero-title" class="hero" id="inicio">
 <div>
-<div class="eyebrow"><span class="dot"></span> <span data-i18n="6">IA aplicada · Ciberseguridad · Cloud · Liderazgo tecnológico</span></div>
-<h1 id="hero-title">Francisco<br/><span>Inostroza.</span></h1>
-<p class="lead" data-i18n="8">Líder tecnológico con más de 14 años de experiencia en infraestructura, ciberseguridad, AWS y continuidad operacional. Combino coordinación de equipos con desarrollo práctico de IA generativa: RAG local, Python, Ollama, PostgreSQL/pgvector y APIs. Construyo soluciones trazables y seguras, con resultados documentados en mi laboratorio personal.</p>
+<h1 id="hero-title">Francisco Miguel Inostroza Donoso</h1>
+<p class="cv-focus" data-i18n="6">Ingeniería de Ciberseguridad · Seguridad Cloud AWS · Gestión de Identidades y Accesos</p>
+<p class="cv-contact">Chile · <a href="mailto:fco.id@hotmail.com">fco.id@hotmail.com</a> · <a href="https://baldrvik04.github.io/">baldrvik04.github.io</a> · <a href="https://www.linkedin.com/in/franciscoinostroza-donoso-006454101/">LinkedIn</a></p>
+<p class="lead" data-i18n="8">Experiencia en gobierno de identidades AWS, remediación de privilegios, automatización de controles con Terraform y respuesta a incidentes. Trayectoria en infraestructura y continuidad de servicios críticos.</p>
 <div class="actions">
 <a class="btn primary" data-i18n="9" href="mailto:fco.id@hotmail.com?subject=Contacto%20profesional">Contactar por correo ↗</a>
 <a class="btn" href="https://www.linkedin.com/in/franciscoinostroza-donoso-006454101/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+<a class="btn" data-i18n="310" href="assets/CV_Francisco_Inostroza_Harvard_ES.pdf" download>Descargar CV Harvard · ES</a>
+<a class="btn" data-i18n="311" href="assets/CV_Francisco_Inostroza_Harvard_EN.pdf" download>Descargar CV Harvard · EN</a>
 <button class="btn" data-i18n="11" onclick="window.print()" type="button">Guardar como PDF ↓</button>
 </div>
 </div>
@@ -75,6 +131,51 @@
 </div>
 </section>
 <main>
+<section aria-labelledby="tit-experiencia" class="section" id="experiencia">
+<div class="head"><span class="number">03 /</span><h2 data-i18n="32" id="tit-experiencia">Experiencia profesional</h2></div>
+<div class="timeline">
+<article class="job">
+  <h3 data-i18n="33">Cumplo · Líder de Ciberseguridad y Continuidad Operativa</h3>
+  <p class="meta" data-i18n="34">2022–2026</p>
+  <ul class="cv-bullets">
+  <li data-i18n="35">Lideré el gobierno de identidades y accesos en un entorno AWS multicuenta mediante AWS Organizations, IAM Identity Center y conjuntos de permisos.</li>
+  <li data-i18n="541">Integré la federación SAML con Google Workspace y Microsoft Entra ID. Revisé permisos y remedié accesos excesivos para aplicar mínimo privilegio.</li>
+  <li data-i18n="542">Automaticé controles y cambios de infraestructura con Terraform. Utilicé AWS CloudTrail y CloudWatch para auditoría y monitoreo.</li>
+  <li data-i18n="543">Coordiné la respuesta a incidentes y la continuidad de servicios críticos con equipos técnicos y proveedores.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="36">BS2 / Walmart Chile · Gestor de Incidentes</h3>
+  <p class="meta" data-i18n="37">2021–2022</p>
+  <ul class="cv-bullets">
+  <li data-i18n="38">Coordiné incidentes de alta severidad en comercio electrónico, desde el escalamiento y la comunicación con negocio hasta la recuperación del servicio.</li>
+  <li data-i18n="553">Participé en el análisis posterior a incidentes para documentar hallazgos y dar seguimiento a acciones correctivas.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="39">Ripley Chile · Analista de Continuidad Operativa</h3>
+  <p class="meta" data-i18n="40">2021</p>
+  <ul class="cv-bullets">
+  <li data-i18n="41">Monitoreé la disponibilidad de servicios críticos y coordiné su recuperación mediante seguimiento de incidentes y prácticas ITIL.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="42">Falabella · Analista GDI, Infraestructura y Seguridad TI</h3>
+  <p class="meta" data-i18n="43">2018–2021</p>
+  <ul class="cv-bullets">
+  <li data-i18n="44">Monitoreé infraestructura y resolví incidentes de seguridad y operación en seis países de Latinoamérica.</li>
+  <li data-i18n="577">Automaticé tareas operativas y documenté controles de infraestructura y seguridad.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="45">Entel S.A. · Operador de Monitoreo y Mesa de Servicios TI</h3>
+  <p class="meta" data-i18n="46">2012–2016</p>
+  <ul class="cv-bullets">
+  <li data-i18n="47">Monitoreé entornos Unix y Windows de clientes empresariales, gestioné alertas críticas y escalé incidentes a los equipos responsables.</li>
+</ul>
+</article>
+</div>
+</section>
 <section aria-labelledby="tit-especialidades" class="section" id="especialidades">
 <div class="head"><span class="number">01 /</span><h2 data-i18n="18" id="tit-especialidades">Áreas de especialidad</h2></div>
 <p class="intro" data-i18n="19">Experiencia técnica y de gestión para operar servicios críticos, reducir exposición al riesgo y fortalecer la resiliencia de las organizaciones.</p>
@@ -87,36 +188,7 @@
 <article class="tile"><span aria-hidden="true" class="symbol">⌁</span><h3 data-i18n="30">Automatización e IA aplicada</h3><p data-i18n="31">Python, FastAPI, RAG local, Ollama, pgvector y desarrollo asistido por IA con pruebas y supervisión humana.</p></article>
 </div>
 </section>
-<section aria-labelledby="tit-ia" class="section" id="ia"><div class="head"><span class="number">02 /</span><h2 data-i18n="100" id="tit-ia">Inteligencia artificial aplicada</h2></div><p class="intro" data-i18n="200">Trabajo en cuatro proyectos personales de software y ciberseguridad, con apoyo de una plataforma local de IA para programación, diagnóstico y revisión técnica. Cada proyecto indica su propósito y su etapa actual.</p><div aria-label="Proyectos personales" class="ai-metrics"><div><strong data-i18n="201">ISO / GRC</strong><span data-i18n="202">Gobierno y cumplimiento</span></div><div><strong data-i18n="203">vSOC multiagente</strong><span data-i18n="204">Operaciones de seguridad</span></div><div><strong data-i18n="205">Ethikal Hacks</strong><span data-i18n="206">Evaluación de seguridad</span></div><div><strong data-i18n="207">AVAKO</strong><span data-i18n="208">Cumplimiento tributario</span></div></div><div class="projects"><article class="project"><div class="top"><span class="kind" data-i18n="50">Gobierno · Cumplimiento</span><span class="stage" data-i18n="51">Diseño y desarrollo</span></div><h3 data-i18n="52">Plataforma ISO / GRC</h3><p data-i18n="53">SaaS multi-tenant para gestionar controles, políticas, evidencias y aprobaciones ISO 27001/27701. Enfoque en segregación de funciones, RBAC y aislamiento entre empresas.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="54">SOC · IA aplicada</span><span class="stage" data-i18n="55">Arquitectura</span></div><h3 data-i18n="56">vSOC multiagente</h3><p data-i18n="57">Diseño de SOC virtual con análisis por niveles, ingesta de logs, escalamiento humano y segregación estricta de sesiones, evidencias, herramientas y datos por tenant.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="58">Seguridad ofensiva</span><span class="stage" data-i18n="59">Diseño</span></div><h3>Ethikal Hacks</h3><p data-i18n="61">Plataforma de pruebas autorizadas con gestión de objetivos, controles de alcance, auditabilidad y ejecución supervisada de actividades de evaluación de seguridad.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="62">SaaS · Automatización</span><span class="stage" data-i18n="63">Diseño y desarrollo</span></div><h3>AVAKO</h3><p data-i18n="65">Plataforma de cumplimiento tributario para Chile, con flujos asociados a SII, RCV/F29, IVA e indicadores operativos. Arquitectura TypeScript y PostgreSQL.</p></article></div><article class="project ai-platform"><h3 data-i18n="209">La plataforma local de IA que apoya el desarrollo</h3><p data-i18n="210">Diseñé e implementé un entorno local de IA para desarrollo de software y ciberseguridad, integrado con asistentes de programación y ejecutado con Ollama. El RAG aporta contexto del código y del estado registrado de cada proyecto para apoyar programación, diagnóstico y revisión técnica.</p><p data-i18n="211">Desarrollé el RAG en Python con PostgreSQL/pgvector, Docker Compose y FastAPI. El pipeline recorre los repositorios, excluye archivos sensibles y contenido innecesario, divide el código en fragmentos y genera embeddings con nomic-embed-text. Combina búsqueda semántica y por palabras clave con RRF y selección de evidencia mediante un modelo local. Las respuestas conservan referencias al repositorio, archivo y líneas.</p><p data-i18n="212">La actualización es incremental: en cada ejecución compara hashes, actualiza el contenido modificado y evita recalcular los archivos sin cambios. Integré Continue mediante una API autenticada y túneles SSH. Diseñé la selección del proyecto activo mediante manifiestos y un adaptador local; su implementación y la ejecución automática de la ingesta siguen pendientes.</p></article><article class="project ai-platform"><div class="top"><span class="kind" data-i18n="230">Asistentes e ingeniería de software</span><span class="stage" data-i18n="231">Aplicación práctica</span></div><h3 data-i18n="232">Desarrollo asistido por IA e ingeniería de contexto</h3><p data-i18n="233">Utilizo herramientas de OpenAI, incluidos GPT y Codex, para estructurar el contexto de los proyectos, analizar requisitos y decisiones de arquitectura, y asistir tareas de implementación, diagnóstico y revisión técnica. Organizo el trabajo mediante especificaciones, restricciones y criterios de aceptación que permiten mantener continuidad y trazabilidad entre tareas.</p><p data-i18n="234">Cursor, con modelos Sonnet y Opus, es mi entorno de desarrollo para tareas de alcance crítico: implementación y refactorización de código, análisis de seguridad, revisión de cambios y generación de pruebas. Aporto el contexto del repositorio y delimito el alcance de cada intervención; valido los resultados mediante revisión técnica y pruebas antes de integrar o desplegar.</p><p data-i18n="235">Complemento este flujo con el RAG local integrado con Continue y con experimentación multiagente para análisis y revisión. La asistencia de los modelos se incorpora a un proceso de ingeniería con control de cambios y supervisión humana.</p></article></section><section aria-labelledby="tit-experiencia" class="section" id="experiencia">
-<div class="head"><span class="number">03 /</span><h2 data-i18n="32" id="tit-experiencia">Experiencia profesional</h2></div>
-<div class="timeline">
-<article class="job">
-  <h3 data-i18n="33">Cumplo · Líder de Ciberseguridad y Continuidad Operativa</h3>
-  <p class="meta" data-i18n="34">2022–2026</p>
-  <p data-i18n="35">Evolución desde liderazgo de Soporte TI a seguridad y continuidad. Gobierno AWS multicuenta e IAM Identity Center, federación SAML con Google Workspace y Entra ID, revisiones de permisos, remediación de privilegios, automatización con Terraform, CloudTrail/CloudWatch, respuesta a incidentes y resiliencia de servicios críticos.</p>
-</article>
-<article class="job">
-  <h3 data-i18n="36">BS2 / Walmart Chile · Gestor de Incidentes</h3>
-  <p class="meta" data-i18n="37">2021–2022</p>
-  <p data-i18n="38">Coordinación de incidentes de alta severidad en comercio electrónico; comunicación con negocio, recuperación de servicios y análisis posterior a incidentes.</p>
-</article>
-<article class="job">
-  <h3 data-i18n="39">Ripley Chile · Analista de Continuidad Operativa</h3>
-  <p class="meta" data-i18n="40">2021</p>
-  <p data-i18n="41">Disponibilidad de servicios críticos, continuidad operacional, seguimiento de incidentes y coordinación de recuperación bajo prácticas ITIL.</p>
-</article>
-<article class="job">
-  <h3 data-i18n="42">Falabella · Analista GDI, Infraestructura y Seguridad TI</h3>
-  <p class="meta" data-i18n="43">2018–2021</p>
-  <p data-i18n="44">Monitoreo y resolución de incidentes en entornos multinacionales de infraestructura y seguridad en Chile, Perú, Colombia, México, Uruguay y Argentina. Automatización operativa y documentación de controles.</p>
-</article>
-<article class="job">
-  <h3 data-i18n="45">Entel S.A. · Operador de Monitoreo y Mesa de Servicios TI</h3>
-  <p class="meta" data-i18n="46">2012–2016</p>
-  <p data-i18n="47">Soporte a clientes empresariales, monitoreo Unix/Windows, gestión de alertas críticas y escalamiento operativo.</p>
-</article>
-</div>
-</section>
+<section aria-labelledby="tit-ia" class="section" id="ia"><div class="head"><span class="number">02 /</span><h2 data-i18n="100" id="tit-ia">Inteligencia artificial aplicada</h2></div><p class="intro" data-i18n="200">Trabajo en cuatro proyectos personales de software y ciberseguridad, con apoyo de una plataforma local de IA para programación, diagnóstico y revisión técnica. Cada proyecto indica su propósito y su etapa actual.</p><div aria-label="Proyectos personales" class="ai-metrics"><div><strong data-i18n="201">ISO / GRC</strong><span data-i18n="202">Gobierno y cumplimiento</span></div><div><strong data-i18n="203">vSOC multiagente</strong><span data-i18n="204">Operaciones de seguridad</span></div><div><strong data-i18n="205">Ethikal Hacks</strong><span data-i18n="206">Evaluación de seguridad</span></div><div><strong data-i18n="207">AVAKO</strong><span data-i18n="208">Cumplimiento tributario</span></div></div><div class="projects"><article class="project"><div class="top"><span class="kind" data-i18n="50">Gobierno · Cumplimiento</span><span class="stage" data-i18n="51">Diseño y desarrollo</span></div><h3 data-i18n="52">Plataforma ISO / GRC</h3><p data-i18n="53">SaaS multi-tenant para gestionar controles, políticas, evidencias y aprobaciones ISO 27001/27701. Enfoque en segregación de funciones, RBAC y aislamiento entre empresas.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="54">SOC · IA aplicada</span><span class="stage" data-i18n="55">Arquitectura</span></div><h3 data-i18n="56">vSOC multiagente</h3><p data-i18n="57">Diseño de SOC virtual con análisis por niveles, ingesta de logs, escalamiento humano y segregación estricta de sesiones, evidencias, herramientas y datos por tenant.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="58">Seguridad ofensiva</span><span class="stage" data-i18n="59">Diseño</span></div><h3>Ethikal Hacks</h3><p data-i18n="61">Plataforma de pruebas autorizadas con gestión de objetivos, controles de alcance, auditabilidad y ejecución supervisada de actividades de evaluación de seguridad.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="62">SaaS · Automatización</span><span class="stage" data-i18n="63">Diseño y desarrollo</span></div><h3>AVAKO</h3><p data-i18n="65">Plataforma de cumplimiento tributario para Chile, con flujos asociados a SII, RCV/F29, IVA e indicadores operativos. Arquitectura TypeScript y PostgreSQL.</p></article></div><article class="project ai-platform"><h3 data-i18n="209">La plataforma local de IA que apoya el desarrollo</h3><p data-i18n="210">Diseñé e implementé un entorno local de IA para desarrollo de software y ciberseguridad, integrado con asistentes de programación y ejecutado con Ollama. El RAG aporta contexto del código y del estado registrado de cada proyecto para apoyar programación, diagnóstico y revisión técnica.</p><p data-i18n="211">Desarrollé el RAG en Python con PostgreSQL/pgvector, Docker Compose y FastAPI. El pipeline recorre los repositorios, excluye archivos sensibles y contenido innecesario, divide el código en fragmentos y genera embeddings con nomic-embed-text. Combina búsqueda semántica y por palabras clave con RRF y selección de evidencia mediante un modelo local. Las respuestas conservan referencias al repositorio, archivo y líneas.</p><p data-i18n="212">La actualización es incremental: en cada ejecución compara hashes, actualiza el contenido modificado y evita recalcular los archivos sin cambios. Integré Continue mediante una API autenticada y túneles SSH. Diseñé la selección del proyecto activo mediante manifiestos y un adaptador local; su implementación y la ejecución automática de la ingesta siguen pendientes.</p></article><article class="project ai-platform"><div class="top"><span class="kind" data-i18n="230">Asistentes e ingeniería de software</span><span class="stage" data-i18n="231">Aplicación práctica</span></div><h3 data-i18n="232">Desarrollo asistido por IA e ingeniería de contexto</h3><p data-i18n="233">Utilizo herramientas de OpenAI, incluidos GPT y Codex, para estructurar el contexto de los proyectos, analizar requisitos y decisiones de arquitectura, y asistir tareas de implementación, diagnóstico y revisión técnica. Organizo el trabajo mediante especificaciones, restricciones y criterios de aceptación que permiten mantener continuidad y trazabilidad entre tareas.</p><p data-i18n="234">Cursor, con modelos Sonnet y Opus, es mi entorno de desarrollo para tareas de alcance crítico: implementación y refactorización de código, análisis de seguridad, revisión de cambios y generación de pruebas. Aporto el contexto del repositorio y delimito el alcance de cada intervención; valido los resultados mediante revisión técnica y pruebas antes de integrar o desplegar.</p><p data-i18n="235">Complemento este flujo con el RAG local integrado con Continue y con experimentación multiagente para análisis y revisión. La asistencia de los modelos se incorpora a un proceso de ingeniería con control de cambios y supervisión humana.</p></article></section>
 <section aria-labelledby="tit-proyectos" class="section" id="proyectos">
 <div class="head"><span class="number">04 /</span><h2 data-i18n="48" id="tit-proyectos">Infraestructura de seguridad</h2></div>
 <p class="notice" data-i18n="49">Seguridad de infraestructura local y gobierno de identidades en AWS: experiencia profesional, componentes operativos y siguientes integraciones.</p>
@@ -136,7 +208,7 @@
 <div class="head"><span class="number">06 /</span><h2 data-i18n="71" id="tit-formacion">Formación e idiomas</h2></div>
 <div class="edu">
 <div class="study"><strong>AIEP</strong><span data-i18n="73">Ingeniería en Seguridad de la Información y Sistemas · Programa RAP · 2025–2027 (en curso)</span></div>
-<div class="study"><strong>Desafío Latam</strong><span>Full-Stack JavaScript · 2023–2024</span></div>
+<div class="study"><strong>Desafío Latam</strong><span data-i18n="300">Full-Stack JavaScript · 2023–2024</span></div>
 <div class="study"><strong>IP San Sebastián</strong><span data-i18n="77">Técnico en Ciberseguridad · 2020–2022</span></div>
 <div class="study"><strong>UNIACC</strong><span data-i18n="79">Ingeniería Informática · 2016–2019</span></div>
 <div class="study"><strong>Instituto Manpower</strong><span data-i18n="81">Traducción en Inglés · 2001–2004</span></div>
@@ -152,13 +224,21 @@
 <script>
 // Fully client-side bilingual CV for GitHub Pages; no dependencies or external requests.
 const en = {
+  "310": "Download Harvard CV · ES",
+  "311": "Download Harvard CV · EN",
+  "577": "Automated operational tasks and documented infrastructure and security controls.",
+  "553": "Contributed to post-incident reviews to document findings and track corrective actions.",
+  "543": "Coordinated incident response and critical service continuity with technical teams and vendors.",
+  "542": "Automated controls and infrastructure changes with Terraform. Used AWS CloudTrail and CloudWatch for auditing and monitoring.",
+  "541": "Integrated SAML federation with Google Workspace and Microsoft Entra ID. Reviewed permissions and remediated excessive access to enforce least privilege.",
+  "300": "Full-Stack JavaScript · 2023–2024",
   "1": "Expertise",
   "2": "Experience",
   "3": "Projects",
   "4": "Education",
   "5": "Contact ↗",
-  "6": "Applied AI · Cybersecurity · Cloud · Technology Leadership",
-  "8": "Technology leader with over 14 years of experience in infrastructure, cybersecurity, AWS, and business continuity. I combine team coordination with hands-on generative AI development: local RAG, Python, Ollama, PostgreSQL/pgvector, and APIs. I build traceable, secure solutions with documented results in my personal lab.",
+  "6": "Cybersecurity Engineering · AWS Cloud Security · Identity and Access Management",
+  "8": "Experience in AWS identity governance, privilege remediation, Terraform-based control automation, and incident response. Background in infrastructure and critical service continuity.",
   "9": "Contact by email ↗",
   "11": "Save as PDF ↓",
   "12": "18+ years",
@@ -182,20 +262,20 @@ const en = {
   "31": "Python, FastAPI, local RAG, Ollama, pgvector, and AI-assisted development with testing and human oversight.",
   "32": "Professional experience",
   "33": "Cumplo · Cybersecurity & Operational Continuity Lead",
-  "34": "January 2022 – June 2026",
-  "35": "Progressed from IT Support leadership to cybersecurity and continuity leadership. Worked on multi-account AWS governance and IAM Identity Center, SAML federation with Google Workspace and Entra ID, access reviews, privilege remediation, Terraform automation, CloudTrail/CloudWatch, incident response, and critical-service resilience.",
+  "34": "2022–2026",
+  "35": "Led identity and access governance across multiple AWS accounts using AWS Organizations, IAM Identity Center, and permission sets.",
   "36": "BS2 / Walmart Chile · Incident Manager",
-  "37": "March 2021 – February 2022",
-  "38": "Coordinated high-severity incidents in e-commerce operations, including business communications, service recovery, and post-incident analysis.",
+  "37": "2021–2022",
+  "38": "Coordinated high-severity e-commerce incidents from escalation and business communications through service recovery.",
   "39": "Ripley Chile · Business Continuity Analyst",
-  "40": "September 2021 – March 2021",
-  "41": "Supported critical-service availability, business continuity, incident tracking, and recovery coordination using ITIL practices.",
+  "40": "2021",
+  "41": "Monitored critical service availability and coordinated recovery through incident tracking and ITIL practices.",
   "42": "Falabella · Infrastructure & IT Security Analyst (GDI)",
-  "43": "August 2018 – September 2021",
-  "44": "Monitored and resolved infrastructure and security incidents across Chile, Peru, Colombia, Mexico, Uruguay, and Argentina. Automated operational tasks and documented controls.",
+  "43": "2018–2021",
+  "44": "Monitored infrastructure and resolved security and operational incidents across six Latin American countries.",
   "45": "Entel S.A. · IT Monitoring & Service Desk Operator",
-  "46": "September 2012 – September 2016",
-  "47": "Supported enterprise clients, monitored Unix/Windows environments, managed critical alerts, and handled operational escalations.",
+  "46": "2012–2016",
+  "47": "Monitored enterprise Unix and Windows environments, handled critical alerts, and escalated incidents to the responsible teams.",
   "48": "Security infrastructure",
   "49": "Local infrastructure security and AWS identity governance: professional experience, operational components, and upcoming integrations.",
   "50": "Governance · Compliance",

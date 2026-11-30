@@ -2,7 +2,7 @@
 
 # Francisco Miguel Inostroza Donoso
 
-### Applied AI & RAG · Cybersecurity & Technology Leadership · Cloud Security
+### Ingeniería de Ciberseguridad · Seguridad Cloud AWS · Gestión de Identidades y Accesos
 
 **Chile** · [LinkedIn](https://www.linkedin.com/in/franciscoinostroza-donoso-006454101/) · [Correo](mailto:fco.id@hotmail.com) · [CV web](https://baldrvik04.github.io/)
 
@@ -39,11 +39,21 @@ Mi experiencia combina visión de negocio con ejecución técnica en **AWS, IAM,
 
 ## 💼 Trayectoria destacada
 
-- **Cumplo** · Líder de Ciberseguridad y Continuidad Operativa · **2022–2026**. Gobierno de accesos AWS, remediación de privilegios, federación de identidades, seguridad cloud, automatización con Terraform y continuidad del servicio.
-- **BS2 / Walmart Chile** · Gestor de Incidentes · **2022–2023**. Coordinación de respuesta a incidentes de alta severidad en comercio electrónico.
-- **Ripley Chile** · Analista de Continuidad Operativa · **2021–2022**. Disponibilidad, gestión de incidentes y recuperación de servicios críticos.
-- **Falabella** · Analista GDI, Infraestructura y Seguridad TI · **2018–2021**. Operación y monitoreo de infraestructura regional.
-- **Entel** · Operador de Monitoreo y Mesa de Servicios TI · **2012–2016**. Soporte empresarial y monitoreo de entornos Unix/Windows.
+- **Cumplo** · Líder de Ciberseguridad y Continuidad Operativa · **2022–2026**
+  - Lideré el gobierno de identidades y accesos en un entorno AWS multicuenta mediante AWS Organizations, IAM Identity Center y conjuntos de permisos.
+  - Integré la federación SAML con Google Workspace y Microsoft Entra ID. Revisé permisos y remedié accesos excesivos para aplicar mínimo privilegio.
+  - Automaticé controles y cambios de infraestructura con Terraform. Utilicé AWS CloudTrail y CloudWatch para auditoría y monitoreo.
+  - Coordiné la respuesta a incidentes y la continuidad de servicios críticos con equipos técnicos y proveedores.
+- **BS2 / Walmart Chile** · Gestor de Incidentes · **2021–2022**
+  - Coordiné incidentes de alta severidad en comercio electrónico, desde el escalamiento y la comunicación con negocio hasta la recuperación del servicio.
+  - Participé en el análisis posterior a incidentes para documentar hallazgos y dar seguimiento a acciones correctivas.
+- **Ripley Chile** · Analista de Continuidad Operativa · **2021**
+  - Monitoreé la disponibilidad de servicios críticos y coordiné su recuperación mediante seguimiento de incidentes y prácticas ITIL.
+- **Falabella** · Analista GDI, Infraestructura y Seguridad TI · **2018–2021**
+  - Monitoreé infraestructura y resolví incidentes de seguridad y operación en seis países de Latinoamérica.
+  - Automaticé tareas operativas y documenté controles de infraestructura y seguridad.
+- **Entel** · Operador de Monitoreo y Mesa de Servicios TI · **2012–2016**
+  - Monitoreé entornos Unix y Windows de clientes empresariales, gestioné alertas críticas y escalé incidentes a los equipos responsables.
 
 ## 🧪 Proyectos personales y arquitectura de producto
 
