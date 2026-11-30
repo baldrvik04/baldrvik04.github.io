@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Francisco Miguel Inostroza Donoso. IA generativa y RAG local con Python, Ollama, PostgreSQL/pgvector y FastAPI; liderazgo TI, ciberseguridad y AWS." name="description"/>
+<meta content="#0b1220" name="theme-color"/>
+<meta content="profile" property="og:type"/>
+<meta content="https://baldrvik04.github.io/assets/francisco-inostroza.jpg" property="og:image"/>
+<meta content="Francisco Inostroza | Inteligencia artificial y liderazgo TI" property="og:title"/>
+<meta content="Desarrollo práctico de RAG local, ingeniería asistida por IA, seguridad y gobierno de identidades AWS." property="og:description"/>
+<title>Francisco Inostroza | IA aplicada · Ciberseguridad · Cloud</title>
+<style>
+    :root{color-scheme:dark;--bg:#09111d;--surface:#121e30;--surface2:#142338;--fg:#ecf4ff;--muted:#a6b8cc;--soft:#7890a9;--line:rgba(199,217,241,.14);--accent:#4bdfd1;--accent2:#70afff;--shadow:0 20px 65px rgba(0,0,0,.20)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:570px;background:radial-gradient(ellipse at 72% 0%,rgba(35,167,170,.16),transparent 48%),radial-gradient(ellipse at 12% 5%,rgba(68,126,228,.15),transparent 52%)}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button{font:inherit}::selection{background:#3db9ae;color:#071521}
+    .wrap{max-width:1130px;margin:auto;padding:0 28px;position:relative}.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:21px 0;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:800;letter-spacing:.02em}.mark{display:grid;place-items:center;height:36px;width:36px;border-radius:11px;background:linear-gradient(140deg,#39d7c6,#649cfd);color:#081320;font-weight:900}.nav{display:flex;gap:23px;align-items:center;font-size:13px;font-weight:650;color:var(--muted)}.nav a:last-child{padding:9px 14px;border:1px solid var(--line);border-radius:9px;color:var(--fg)}
+    .hero{padding:83px 0 68px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.65fr);gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(75,223,209,.11)}h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(39px,5.4vw,69px);line-height:1.05;letter-spacing:-.053em;margin:17px 0 19px;font-weight:850}.hero h1 span{background:linear-gradient(100deg,#73e6dc,#91b9ff);color:transparent;background-clip:text}.hero .lead{font-size:18px;color:#cad8e9;max-width:680px;line-height:1.75;margin-bottom:28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;border:1px solid var(--line);font-size:14px;font-weight:750;transition:transform .2s,border-color .2s;cursor:pointer;background:rgba(255,255,255,.025)}.btn:hover{transform:translateY(-2px);border-color:var(--accent)}.btn.primary{background:var(--accent);color:#08202a;border-color:var(--accent)}.btn.primary:hover{color:#08202a;background:#89f2e6}.quickfacts{display:flex;flex-direction:column;gap:12px;padding:25px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(27,50,73,.88),rgba(11,24,41,.86));box-shadow:var(--shadow)}.quickfacts .fact{padding:15px 0;border-bottom:1px solid var(--line)}.quickfacts .fact:last-child{border:0}.fact b{display:block;font-size:31px;line-height:1.2;letter-spacing:-.04em}.fact span{display:block;font-size:13px;color:var(--muted);margin-top:5px}.fact .small{font-size:18px}
+    main{padding-bottom:95px}.section{padding:37px 0 48px;border-top:1px solid var(--line)}.head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}.number{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent)}h2{font-size:29px;letter-spacing:-.035em;line-height:1.3;margin:0}.intro{font-size:16px;color:var(--muted);max-width:900px;margin-bottom:26px} .specialties{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{border:1px solid var(--line);background:rgba(20,35,56,.67);border-radius:15px;padding:21px;min-height:165px}.tile h3{font-size:16px;margin:12px 0 6px;letter-spacing:-.02em}.tile p{font-size:13px;color:var(--muted);margin:0}.symbol{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;color:#4bdfd1;background:rgba(75,223,209,.1);font-size:17px;font-weight:700}
+    .timeline{position:relative;padding-left:24px}.timeline:before{content:"";position:absolute;left:4px;top:11px;bottom:24px;width:1px;background:var(--line)}.job{position:relative;padding:0 0 26px;margin-bottom:6px}.job::before{content:"";position:absolute;left:-24px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px rgba(75,223,209,.6)}.job h3{font-size:18px;margin:0 0 3px;letter-spacing:-.015em}.job .meta{font-size:13px;color:var(--accent);font-weight:650;margin-bottom:8px}.job p{margin:0;font-size:14px;color:var(--muted)}.job ul{color:var(--muted);font-size:14px;margin:10px 0 0;padding-left:17px}.job li{margin:4px 0}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.project{padding:23px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,rgba(20,35,56,.90),rgba(12,24,39,.85))}.project .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.project .kind{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:750}.project .stage{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:3px 9px}.project h3{font-size:19px;margin-bottom:8px}.project p{font-size:14px;color:var(--muted);margin:0}.notice{border-left:2px solid var(--accent);padding:10px 15px;background:rgba(75,223,209,.06);font-size:13px;color:var(--muted);margin:0 0 22px}
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.skillgroup h3{font-size:14px;margin-bottom:12px;color:#dfe8f3}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-block;border:1px solid var(--line);padding:6px 10px;border-radius:8px;color:#c9d7e9;font-size:12px;background:rgba(255,255,255,.025)}.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px}.study{padding:10px 0;border-bottom:1px solid var(--line)}.study strong{display:block;font-size:14px}.study span{font-size:13px;color:var(--muted)}.contact{background:linear-gradient(105deg,rgba(32,70,84,.28),rgba(28,49,83,.26));border:1px solid var(--line);border-radius:19px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:24px}.contact p{font-size:14px;color:var(--muted);margin:8px 0 0}.contact .actions{flex-shrink:0}.footer{font-size:12px;color:var(--soft);border-top:1px solid var(--line);padding:26px 0 36px;display:flex;justify-content:space-between;gap:16px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px;padding:62px 0}.quickfacts{flex-direction:row;gap:8px}.quickfacts .fact{flex:1;border-bottom:0;border-right:1px solid var(--line);padding:5px}.quickfacts .fact:last-child{border:0}.specialties{grid-template-columns:repeat(2,1fr)}.nav a:not(:last-child){display:none}}
+    @media(max-width:560px){.wrap{padding:0 19px}.hero{padding:51px 0 43px}.hero h1{font-size:42px}.hero .lead{font-size:16px}.quickfacts{padding:18px 13px}.quickfacts .fact b{font-size:25px}.quickfacts .fact .small{font-size:15px}.fact span{font-size:11px}.specialties,.projects,.skills,.edu{grid-template-columns:1fr}.tile{min-height:auto}.section{padding:34px 0}.contact{align-items:start;flex-direction:column}.contact .actions{width:100%}.footer{display:block}.nav{gap:8px}.brand{font-size:12px}}
+    @media print{ :root{color-scheme:light;--bg:#fff;--surface:#fff;--fg:#172030;--muted:#3c4855;--soft:#637285;--line:rgba(0,0,0,.18);--accent:#00796f}body{font-size:11px;background:#fff;color:#172030}body:before,.topbar,.actions,.footer,.eyebrow .dot{display:none!important}.wrap{max-width:none;padding:0 18px}.hero{padding:15px 0 18px;grid-template-columns:1fr}.hero h1{font-size:31px;color:#172030}.hero h1 span{color:#00796f;background:none}.hero .lead{font-size:12px;color:#313b47;margin-bottom:10px}.quickfacts{display:none}h2{font-size:19px}.section{padding:14px 0;border-top:1px solid #ddd;break-inside:avoid}.specialties{grid-template-columns:repeat(3,1fr);gap:6px}.tile{padding:8px;min-height:0;background:#fff}.tile h3{margin:3px 0}.tile p{font-size:10px}.symbol{display:none}.head{margin-bottom:8px}.intro,.job p,.job ul,.project p,.notice,.contact p{font-size:10px}.timeline{padding-left:18px}.job{padding-bottom:9px}.job h3{font-size:12px}.job .meta{font-size:10px}.job::before{left:-19px}.projects{gap:7px}.project{background:#fff;padding:9px}.project h3{font-size:12px}.project .top{margin:0}.project .kind,.project .stage{font-size:9px}.chips{gap:5px}.chip{font-size:9px;padding:2px 5px}.study{padding:3px 0}.study strong,.study span{font-size:10px}.contact{display:none}}
+  
+    /* Language control: visible at all screen sizes, including mobile */
+    .lang-switch{display:inline-flex;gap:3px;padding:4px;background:rgba(20,35,56,.9);border:1px solid var(--line);border-radius:10px;flex-shrink:0}
+    .lang-switch button{padding:6px 10px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.03em;border:0;border-radius:7px;background:transparent;cursor:pointer}
+    .lang-switch button[aria-pressed="true"]{color:#08202a;background:var(--accent)}
+    .lang-switch button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    @media(max-width:650px){.topbar{gap:8px}.nav{margin-left:auto}.brand{gap:6px}.brand span:last-child{font-size:11px}.lang-switch button{padding:6px 8px}}
+    @media(max-width:390px){.nav{display:none}}
+    @media print{.lang-switch{display:none!important}}
+
+    /* Real profile photo, displayed without altering the source image. */
+    .hero-side{display:flex;flex-direction:column;gap:18px;align-items:stretch;min-width:0}
+    .portrait-wrap{width:min(100%,218px);padding:5px;margin:0 auto;border-radius:25px;background:linear-gradient(140deg,rgba(75,223,209,.95),rgba(112,175,255,.7));box-shadow:0 18px 55px rgba(0,0,0,.25);overflow:hidden}
+    .portrait-wrap img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px}
+    @media(max-width:800px){.hero-side{display:grid;grid-template-columns:minmax(130px,.42fr) minmax(0,1fr);align-items:center}.portrait-wrap{width:min(100%,185px)}.hero-side .quickfacts{flex-direction:column}.hero-side .quickfacts .fact{border-right:0;border-bottom:1px solid var(--line);padding:8px 0}.hero-side .quickfacts .fact:last-child{border-bottom:0}}
+    @media(max-width:560px){.hero-side{display:flex;flex-direction:column;align-items:stretch}.portrait-wrap{width:170px;margin-left:0}.hero-side .quickfacts{flex-direction:row}.hero-side .quickfacts .fact{border-bottom:0;border-right:1px solid var(--line);padding:5px}.hero-side .quickfacts .fact:last-child{border-right:0}}
+    @media print{.hero{grid-template-columns:minmax(0,1fr) 105px;gap:14px;align-items:center}.hero-side{display:block}.portrait-wrap{display:block;width:96px;padding:2px;border:1px solid #ccc;box-shadow:none}.portrait-wrap img{border-radius:18px}.hero-side .quickfacts{display:none}}
+
+.ai-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}.ai-metrics>div{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(75,223,209,.05)}.ai-metrics strong{display:block;font-size:32px;line-height:1.2;color:var(--accent)}.ai-metrics span{font-size:12px;color:var(--muted)}#ia .project p+p,#proyectos .project p+p{margin-top:12px}#ia .notice{margin-top:20px;margin-bottom:0}@media(max-width:560px){.ai-metrics{grid-template-columns:repeat(2,1fr)}}@media print{.section{break-inside:auto}.project,.tile,.job,.study{break-inside:avoid}.ai-metrics>div{padding:8px}.ai-metrics strong{font-size:20px}.ai-metrics span{font-size:9px}}
+
+.ai-metrics strong{font-size:19px;line-height:1.35;letter-spacing:-.02em}.ai-platform{margin-top:22px}.ai-platform p+p{margin-top:14px}@media print{.ai-metrics strong{font-size:12px}.ai-platform{break-inside:auto}}
+</style>
+<style>
+
+/* Resume typography and print layout */
+body{background:#eeefeb;color:#181818;font:16px/1.5 Georgia,"Times New Roman",serif}
+body:before,.hero-side,.number{display:none}
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--fg:#181818;--muted:#343434;--soft:#4d4d4d;--line:#b5b5b5;--accent:#234768}
+.wrap{max-width:880px;background:#fff;padding:0 clamp(19px,5vw,60px)}
+.topbar{position:static;flex-wrap:wrap;gap:10px;background:#fff;box-shadow:none}
+.topbar .mark{display:none}
+.hero{display:block;text-align:center;padding:30px 0 16px}
+.hero h1{font:700 clamp(27px,5vw,38px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:0;color:#181818;margin:0 0 6px}
+.cv-focus{font-weight:700;margin:0 0 5px}
+.cv-contact{margin:0 0 10px}
+.cv-contact a{color:inherit;text-decoration:underline}
+.hero .lead{font-size:1rem;color:#343434;margin:0 auto 12px}
+.actions{justify-content:center}
+.btn,.btn.primary,.lang-switch{background:#fff;color:#181818;border:1px solid #999;box-shadow:none}
+.section{padding:16px 0;border:0}
+.head{margin-bottom:10px;border-bottom:1px solid #333;padding-bottom:3px}
+h2{font-size:20px;letter-spacing:0}
+h3{letter-spacing:0}
+.specialties,.projects,.skills,.edu,.ai-metrics,.timeline{display:block}
+.tile,.project,.skillgroup,.study,.ai-metrics>div,.job,.contact{min-height:0;background:none;border:0;border-radius:0;box-shadow:none;padding:5px 0;margin:0}
+.tile h3,.project h3,.job h3{margin:0}
+.job{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+.job::before,.timeline::before{content:none}
+.job .meta{margin:0;color:#343434;white-space:nowrap}
+.cv-bullets{grid-column:1/-1;margin:4px 0 7px;padding-left:22px}
+.cv-bullets li+li{margin-top:2px}
+.chip{background:none;border:0;padding:0 5px 0 0;color:#343434}
+@media(max-width:560px){.job{display:block}}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.3}
+  .topbar,.actions,.footer,.hero-side,#especialidades,#ia,#proyectos,#contacto{display:none!important}
+  .wrap{padding:0;max-width:none}
+  main{padding:0}
+  .hero{padding:0 0 4pt}
+  .hero h1{font-size:23pt;color:#000}
+  .hero .lead{font-size:10.5pt;color:#000;margin-bottom:4pt}
+  .section{padding:4pt 0;border:0}
+  .head{margin-bottom:4pt;break-after:avoid}
+  h2{font-size:13pt}
+  .job{padding:2pt 0;break-inside:avoid}
+  .cv-bullets{margin:2pt 0 4pt}
+  .skillgroup,.study{padding:1pt 0}
+  .skillgroup h3{display:inline;font-size:inherit;margin:0 4pt 0 0}
+  .chips{display:inline}
+  .chip{display:inline;font-size:inherit;color:#000}
+  .study strong{display:inline;margin-right:5pt}
+  .study span,.job .meta{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a aria-label="Inicio" class="brand" href="#inicio"><span class="mark">FI</span><span>FRANCISCO INOSTROZA</span></a>
+<nav aria-label="Secciones principales" class="nav"><a data-i18n="1" href="#especialidades">Especialidades</a><a data-i18n="119" href="#ia">IA aplicada</a><a data-i18n="2" href="#experiencia">Experiencia</a><a data-i18n="3" href="#proyectos">Proyectos</a><a data-i18n="4" href="#formacion">Formación</a><a data-i18n="5" href="#contacto">Contacto ↗</a></nav><div aria-label="Language / Idioma" class="lang-switch" id="language-switch" role="group"><button aria-label="Cambiar a español" aria-pressed="true" data-lang="es" type="button">ES</button><button aria-label="Switch to English" aria-pressed="false" data-lang="en" type="button">EN</button></div>
+</header>
+<section aria-labelledby="hero-title" class="hero" id="inicio">
+<div>
+<h1 id="hero-title">Francisco Miguel Inostroza Donoso</h1>
+<p class="cv-focus" data-i18n="6">Ingeniería de Ciberseguridad · Seguridad Cloud AWS · Gestión de Identidades y Accesos</p>
+<p class="cv-contact">Chile · <a href="mailto:fco.id@hotmail.com">fco.id@hotmail.com</a> · <a href="https://baldrvik04.github.io/">baldrvik04.github.io</a> · <a href="https://www.linkedin.com/in/franciscoinostroza-donoso-006454101/">LinkedIn</a></p>
+<p class="lead" data-i18n="8">Experiencia en gobierno de identidades AWS, remediación de privilegios, automatización de controles con Terraform y respuesta a incidentes. Trayectoria en infraestructura y continuidad de servicios críticos.</p>
+<div class="actions">
+<a class="btn primary" data-i18n="9" href="mailto:fco.id@hotmail.com?subject=Contacto%20profesional">Contactar por correo ↗</a>
+<a class="btn" href="https://www.linkedin.com/in/franciscoinostroza-donoso-006454101/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+<a class="btn" data-i18n="310" href="assets/CV_Francisco_Inostroza_Harvard_ES.pdf" download>Descargar CV Harvard · ES</a>
+<a class="btn" data-i18n="311" href="assets/CV_Francisco_Inostroza_Harvard_EN.pdf" download>Descargar CV Harvard · EN</a>
+<button class="btn" data-i18n="11" onclick="window.print()" type="button">Guardar como PDF ↓</button>
+</div>
+</div>
+<div class="hero-side">
+<div class="portrait-wrap"><img alt="Fotografía de Francisco Inostroza" decoding="async" fetchpriority="high" height="400" id="profile-portrait" src="assets/francisco-inostroza.jpg" width="400"/></div>
+<aside aria-label="Resumen de experiencia" class="quickfacts">
+<div class="fact"><b data-i18n="12">18+ años</b><span data-i18n="13">Trayectoria en tecnología y operaciones TI</span></div>
+<div class="fact"><b class="small">Cloud Security</b><span data-i18n="15">AWS · Identidad · Infraestructura</span></div>
+<div class="fact"><b class="small" data-i18n="16">Liderazgo TI</b><span data-i18n="17">Seguridad · Resiliencia · Continuidad</span></div>
+</aside>
+</div>
+</section>
+<main>
+<section aria-labelledby="tit-experiencia" class="section" id="experiencia">
+<div class="head"><span class="number">03 /</span><h2 data-i18n="32" id="tit-experiencia">Experiencia profesional</h2></div>
+<div class="timeline">
+<article class="job">
+  <h3 data-i18n="33">Cumplo · Líder de Ciberseguridad y Continuidad Operativa</h3>
+  <p class="meta" data-i18n="34">2022–2026</p>
+  <ul class="cv-bullets">
+  <li data-i18n="35">Lideré el gobierno de identidades y accesos en un entorno AWS multicuenta mediante AWS Organizations, IAM Identity Center y conjuntos de permisos.</li>
+  <li data-i18n="541">Integré la federación SAML con Google Workspace y Microsoft Entra ID. Revisé permisos y remedié accesos excesivos para aplicar mínimo privilegio.</li>
+  <li data-i18n="542">Automaticé controles y cambios de infraestructura con Terraform. Utilicé AWS CloudTrail y CloudWatch para auditoría y monitoreo.</li>
+  <li data-i18n="543">Coordiné la respuesta a incidentes y la continuidad de servicios críticos con equipos técnicos y proveedores.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="36">BS2 / Walmart Chile · Gestor de Incidentes</h3>
+  <p class="meta" data-i18n="37">2021–2022</p>
+  <ul class="cv-bullets">
+  <li data-i18n="38">Coordiné incidentes de alta severidad en comercio electrónico, desde el escalamiento y la comunicación con negocio hasta la recuperación del servicio.</li>
+  <li data-i18n="553">Participé en el análisis posterior a incidentes para documentar hallazgos y dar seguimiento a acciones correctivas.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="39">Ripley Chile · Analista de Continuidad Operativa</h3>
+  <p class="meta" data-i18n="40">2021</p>
+  <ul class="cv-bullets">
+  <li data-i18n="41">Monitoreé la disponibilidad de servicios críticos y coordiné su recuperación mediante seguimiento de incidentes y prácticas ITIL.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="42">Falabella · Analista GDI, Infraestructura y Seguridad TI</h3>
+  <p class="meta" data-i18n="43">2018–2021</p>
+  <ul class="cv-bullets">
+  <li data-i18n="44">Monitoreé infraestructura y resolví incidentes de seguridad y operación en seis países de Latinoamérica.</li>
+  <li data-i18n="577">Automaticé tareas operativas y documenté controles de infraestructura y seguridad.</li>
+</ul>
+</article>
+<article class="job">
+  <h3 data-i18n="45">Entel S.A. · Operador de Monitoreo y Mesa de Servicios TI</h3>
+  <p class="meta" data-i18n="46">2012–2016</p>
+  <ul class="cv-bullets">
+  <li data-i18n="47">Monitoreé entornos Unix y Windows de clientes empresariales, gestioné alertas críticas y escalé incidentes a los equipos responsables.</li>
+</ul>
+</article>
+</div>
+</section>
+<section aria-labelledby="tit-especialidades" class="section" id="especialidades">
+<div class="head"><span class="number">01 /</span><h2 data-i18n="18" id="tit-especialidades">Áreas de especialidad</h2></div>
+<p class="intro" data-i18n="19">Experiencia técnica y de gestión para operar servicios críticos, reducir exposición al riesgo y fortalecer la resiliencia de las organizaciones.</p>
+<div class="specialties">
+<article class="tile"><span aria-hidden="true" class="symbol">◇</span><h3 data-i18n="20">Gobierno de seguridad</h3><p data-i18n="21">Gestión de riesgos, vulnerabilidades, respuesta a incidentes, controles y relación con proveedores.</p></article>
+<article class="tile"><span aria-hidden="true" class="symbol">⌘</span><h3 data-i18n="22">AWS y gobierno IAM</h3><p data-i18n="23">Organizations, Identity Center, IAM, SAML, Permission Sets, revisión de accesos y mínimo privilegio.</p></article>
+<article class="tile"><span aria-hidden="true" class="symbol">↻</span><h3 data-i18n="24">Continuidad operacional</h3><p data-i18n="25">Recuperación, DRP, incidentes críticos, coordinación transversal, resiliencia y SLA/SLI.</p></article>
+<article class="tile"><span aria-hidden="true" class="symbol">▤</span><h3 data-i18n="26">Infraestructura cloud</h3><p data-i18n="27">EC2, RDS, WAF, Route 53, App Runner, Elastic Beanstalk, Docker y Terraform.</p></article>
+<article class="tile"><span aria-hidden="true" class="symbol">◎</span><h3 data-i18n="28">Seguridad operacional</h3><p data-i18n="29">CloudTrail, CloudWatch, Wazuh, Suricata, hardening Linux y evaluación de vulnerabilidades.</p></article>
+<article class="tile"><span aria-hidden="true" class="symbol">⌁</span><h3 data-i18n="30">Automatización e IA aplicada</h3><p data-i18n="31">Python, FastAPI, RAG local, Ollama, pgvector y desarrollo asistido por IA con pruebas y supervisión humana.</p></article>
+</div>
+</section>
+<section aria-labelledby="tit-ia" class="section" id="ia"><div class="head"><span class="number">02 /</span><h2 data-i18n="100" id="tit-ia">Inteligencia artificial aplicada</h2></div><p class="intro" data-i18n="200">Trabajo en cuatro proyectos personales de software y ciberseguridad, con apoyo de una plataforma local de IA para programación, diagnóstico y revisión técnica. Cada proyecto indica su propósito y su etapa actual.</p><div aria-label="Proyectos personales" class="ai-metrics"><div><strong data-i18n="201">ISO / GRC</strong><span data-i18n="202">Gobierno y cumplimiento</span></div><div><strong data-i18n="203">vSOC multiagente</strong><span data-i18n="204">Operaciones de seguridad</span></div><div><strong data-i18n="205">Ethikal Hacks</strong><span data-i18n="206">Evaluación de seguridad</span></div><div><strong data-i18n="207">AVAKO</strong><span data-i18n="208">Cumplimiento tributario</span></div></div><div class="projects"><article class="project"><div class="top"><span class="kind" data-i18n="50">Gobierno · Cumplimiento</span><span class="stage" data-i18n="51">Diseño y desarrollo</span></div><h3 data-i18n="52">Plataforma ISO / GRC</h3><p data-i18n="53">SaaS multi-tenant para gestionar controles, políticas, evidencias y aprobaciones ISO 27001/27701. Enfoque en segregación de funciones, RBAC y aislamiento entre empresas.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="54">SOC · IA aplicada</span><span class="stage" data-i18n="55">Arquitectura</span></div><h3 data-i18n="56">vSOC multiagente</h3><p data-i18n="57">Diseño de SOC virtual con análisis por niveles, ingesta de logs, escalamiento humano y segregación estricta de sesiones, evidencias, herramientas y datos por tenant.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="58">Seguridad ofensiva</span><span class="stage" data-i18n="59">Diseño</span></div><h3>Ethikal Hacks</h3><p data-i18n="61">Plataforma de pruebas autorizadas con gestión de objetivos, controles de alcance, auditabilidad y ejecución supervisada de actividades de evaluación de seguridad.</p></article><article class="project"><div class="top"><span class="kind" data-i18n="62">SaaS · Automatización</span><span class="stage" data-i18n="63">Diseño y desarrollo</span></div><h3>AVAKO</h3><p data-i18n="65">Plataforma de cumplimiento tributario para Chile, con flujos asociados a SII, RCV/F29, IVA e indicadores operativos. Arquitectura TypeScript y PostgreSQL.</p></article></div><article class="project ai-platform"><h3 data-i18n="209">La plataforma local de IA que apoya el desarrollo</h3><p data-i18n="210">Diseñé e implementé un entorno local de IA para desarrollo de software y ciberseguridad, integrado con asistentes de programación y ejecutado con Ollama. El RAG aporta contexto del código y del estado registrado de cada proyecto para apoyar programación, diagnóstico y revisión técnica.</p><p data-i18n="211">Desarrollé el RAG en Python con PostgreSQL/pgvector, Docker Compose y FastAPI. El pipeline recorre los repositorios, excluye archivos sensibles y contenido innecesario, divide el código en fragmentos y genera embeddings con nomic-embed-text. Combina búsqueda semántica y por palabras clave con RRF y selección de evidencia mediante un modelo local. Las respuestas conservan referencias al repositorio, archivo y líneas.</p><p data-i18n="212">La actualización es incremental: en cada ejecución compara hashes, actualiza el contenido modificado y evita recalcular los archivos sin cambios. Integré Continue mediante una API autenticada y túneles SSH. Diseñé la selección del proyecto activo mediante manifiestos y un adaptador local; su implementación y la ejecución automática de la ingesta siguen pendientes.</p></article><article class="project ai-platform"><div class="top"><span class="kind" data-i18n="230">Asistentes e ingeniería de software</span><span class="stage" data-i18n="231">Aplicación práctica</span></div><h3 data-i18n="232">Desarrollo asistido por IA e ingeniería de contexto</h3><p data-i18n="233">Utilizo herramientas de OpenAI, incluidos GPT y Codex, para estructurar el contexto de los proyectos, analizar requisitos y decisiones de arquitectura, y asistir tareas de implementación, diagnóstico y revisión técnica. Organizo el trabajo mediante especificaciones, restricciones y criterios de aceptación que permiten mantener continuidad y trazabilidad entre tareas.</p><p data-i18n="234">Cursor, con modelos Sonnet y Opus, es mi entorno de desarrollo para tareas de alcance crítico: implementación y refactorización de código, análisis de seguridad, revisión de cambios y generación de pruebas. Aporto el contexto del repositorio y delimito el alcance de cada intervención; valido los resultados mediante revisión técnica y pruebas antes de integrar o desplegar.</p><p data-i18n="235">Complemento este flujo con el RAG local integrado con Continue y con experimentación multiagente para análisis y revisión. La asistencia de los modelos se incorpora a un proceso de ingeniería con control de cambios y supervisión humana.</p></article></section>
+<section aria-labelledby="tit-proyectos" class="section" id="proyectos">
+<div class="head"><span class="number">04 /</span><h2 data-i18n="48" id="tit-proyectos">Infraestructura de seguridad</h2></div>
+<p class="notice" data-i18n="49">Seguridad de infraestructura local y gobierno de identidades en AWS: experiencia profesional, componentes operativos y siguientes integraciones.</p>
+<div class="projects"><article class="project"><div class="top"><span class="kind" data-i18n="120">Laboratorio · Seguridad</span><span class="stage" data-i18n="121">Componentes operativos</span></div><h3 data-i18n="122">Perímetro y SOC local</h3><p data-i18n="123">Firewall/router Fedora con firewalld, DHCP, DNS, VPN y Suricata en modo IDS. Wazuh 4.14.6 central desplegado en Docker: Manager, Indexer y Dashboard operativos, acceso por Tailscale y tres contenedores sin reinicios durante la prueba.</p><p data-i18n="124">Pendientes: agentes Wazuh, ingesta Suricata–Wazuh, Zabbix y validación integral de recuperación. El servidor central operativo no equivale a monitoreo completo de endpoints.</p></article>
+<article class="project"><div class="top"><span class="kind" data-i18n="240">AWS · Identidad y gobierno</span><span class="stage" data-i18n="241">Experiencia profesional</span></div><h3 data-i18n="242">Gobierno multicuenta y automatización de accesos</h3><p data-i18n="243">Administración y revisión de accesos en entornos AWS multicuenta con Organizations, IAM e IAM Identity Center. Gestión de usuarios, grupos, roles, políticas y Permission Sets; federación SAML y sesiones temporales con STS/AssumeRole.</p><p data-i18n="244">Conocimientos aplicados de control de acceso por roles y atributos —RBAC y ABAC—, políticas de control de servicios —SCP— y permisos asignados por grupos. Revisión del alcance de políticas, permisos efectivos y separación de responsabilidades entre cuentas y funciones.</p><p data-i18n="245">Uso de Python, AWS CLI y CloudShell para apoyar auditorías de identidades, membresías, asignaciones y credenciales; identificar permisos excesivos, accesos obsoletos y claves de larga duración; y transformar hallazgos en acciones de remediación priorizadas por riesgo y mínimo privilegio.</p></article></div>
+</section>
+<section aria-labelledby="tit-herramientas" class="section" id="herramientas">
+<div class="head"><span class="number">05 /</span><h2 data-i18n="66" id="tit-herramientas">Stack y herramientas</h2></div>
+<div class="skills">
+<div class="skillgroup"><h3>Cloud &amp; IAM</h3><div class="chips"><span class="chip">AWS Organizations</span><span class="chip">IAM Identity Center</span><span class="chip">SAML / RBAC / STS</span><span class="chip">EC2 / RDS</span><span class="chip">AWS WAF</span><span class="chip">CloudTrail</span><span class="chip">CloudWatch</span><span class="chip">Route 53</span></div></div>
+<div class="skillgroup"><h3 data-i18n="68">Seguridad &amp; Resiliencia</h3><div class="chips"><span class="chip">Wazuh</span><span class="chip">Suricata</span><span class="chip">Nmap</span><span class="chip">Nessus</span><span class="chip">OWASP ZAP</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">ISO 27001 / 27701</span><span class="chip">ITIL</span></div></div>
+<div class="skillgroup"><h3 data-i18n="69">Infraestructura &amp; DevOps</h3><div class="chips"><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">Linux / Unix</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span><span class="chip">MinIO</span><span class="chip">APIs REST</span></div></div>
+<div class="skillgroup"><h3 data-i18n="70">Desarrollo &amp; Datos</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript / TypeScript</span><span class="chip">Node.js</span><span class="chip">Vue</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span></div></div>
+<div class="skillgroup"><h3 data-i18n="125">IA generativa y RAG</h3><div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">PostgreSQL / pgvector</span><span class="chip">FastAPI</span><span class="chip">nomic-embed-text</span><span class="chip">Qwen Coder</span><span class="chip">RAG híbrido / RRF</span><span class="chip">Continue</span><span class="chip">ChatGPT / Cursor / Antigravity</span></div></div></div>
+</section>
+<section aria-labelledby="tit-formacion" class="section" id="formacion">
+<div class="head"><span class="number">06 /</span><h2 data-i18n="71" id="tit-formacion">Formación e idiomas</h2></div>
+<div class="edu">
+<div class="study"><strong>AIEP</strong><span data-i18n="73">Ingeniería en Seguridad de la Información y Sistemas · Programa RAP · 2025–2027 (en curso)</span></div>
+<div class="study"><strong>Desafío Latam</strong><span data-i18n="300">Full-Stack JavaScript · 2023–2024</span></div>
+<div class="study"><strong>IP San Sebastián</strong><span data-i18n="77">Técnico en Ciberseguridad · 2020–2022</span></div>
+<div class="study"><strong>UNIACC</strong><span data-i18n="79">Ingeniería Informática · 2016–2019</span></div>
+<div class="study"><strong>Instituto Manpower</strong><span data-i18n="81">Traducción en Inglés · 2001–2004</span></div>
+<div class="study"><strong data-i18n="82">Idiomas</strong><span data-i18n="83">Español nativo · Inglés de uso profesional</span></div>
+</div>
+</section>
+<section aria-labelledby="tit-contacto" class="section" id="contacto">
+<div class="contact"><div><span class="eyebrow" data-i18n="84">Conversemos</span><h2 data-i18n="85" id="tit-contacto">Seguridad, continuidad y tecnología con foco en resultados.</h2><p data-i18n="86">Contacto profesional · Chile · Referencias disponibles a solicitud.</p></div><div class="actions"><a class="btn primary" data-i18n="87" href="mailto:fco.id@hotmail.com?subject=Oportunidad%20profesional">Enviar correo ↗</a><a class="btn" href="https://github.com/baldrvik04" rel="noopener noreferrer" target="_blank">GitHub ↗</a></div></div>
+</section>
+</main>
+<footer class="footer"><span data-i18n="89">© 2026 Francisco Miguel Inostroza Donoso · Portafolio profesional</span><span data-i18n="90">Construido con HTML + CSS · Sin rastreadores</span></footer>
+</div>
+<script>
+// Fully client-side bilingual CV for GitHub Pages; no dependencies or external requests.
+const en = {
+  "310": "Download Harvard CV · ES",
+  "311": "Download Harvard CV · EN",
+  "577": "Automated operational tasks and documented infrastructure and security controls.",
+  "553": "Contributed to post-incident reviews to document findings and track corrective actions.",
+  "543": "Coordinated incident response and critical service continuity with technical teams and vendors.",
+  "542": "Automated controls and infrastructure changes with Terraform. Used AWS CloudTrail and CloudWatch for auditing and monitoring.",
+  "541": "Integrated SAML federation with Google Workspace and Microsoft Entra ID. Reviewed permissions and remediated excessive access to enforce least privilege.",
+  "300": "Full-Stack JavaScript · 2023–2024",
+  "1": "Expertise",
+  "2": "Experience",
+  "3": "Projects",
+  "4": "Education",
+  "5": "Contact ↗",
+  "6": "Cybersecurity Engineering · AWS Cloud Security · Identity and Access Management",
+  "8": "Experience in AWS identity governance, privilege remediation, Terraform-based control automation, and incident response. Background in infrastructure and critical service continuity.",
+  "9": "Contact by email ↗",
+  "11": "Save as PDF ↓",
+  "12": "18+ years",
+  "13": "Experience in technology and IT operations",
+  "15": "AWS · Identity · Infrastructure",
+  "16": "IT Leadership",
+  "17": "Security · Resilience · Continuity",
+  "18": "Areas of expertise",
+  "19": "Hands-on engineering and leadership experience to run critical services, reduce risk exposure, and strengthen organizational resilience.",
+  "20": "Security governance",
+  "21": "Risk and vulnerability management, incident response, security controls, and vendor management.",
+  "22": "AWS and IAM governance",
+  "23": "Organizations, Identity Center, IAM, SAML, Permission Sets, access reviews, and least privilege.",
+  "24": "Business continuity",
+  "25": "Recovery, disaster recovery planning, major incidents, cross-functional coordination, resilience, and SLA/SLI management.",
+  "26": "Cloud infrastructure",
+  "27": "EC2, RDS, WAF, Route 53, App Runner, Elastic Beanstalk, Docker, and Terraform.",
+  "28": "Security operations",
+  "29": "CloudTrail, CloudWatch, Wazuh, Suricata, Linux hardening, and vulnerability assessment.",
+  "30": "Automation and applied AI",
+  "31": "Python, FastAPI, local RAG, Ollama, pgvector, and AI-assisted development with testing and human oversight.",
+  "32": "Professional experience",
+  "33": "Cumplo · Cybersecurity & Operational Continuity Lead",
+  "34": "2022–2026",
+  "35": "Led identity and access governance across multiple AWS accounts using AWS Organizations, IAM Identity Center, and permission sets.",
+  "36": "BS2 / Walmart Chile · Incident Manager",
+  "37": "2021–2022",
+  "38": "Coordinated high-severity e-commerce incidents from escalation and business communications through service recovery.",
+  "39": "Ripley Chile · Business Continuity Analyst",
+  "40": "2021",
+  "41": "Monitored critical service availability and coordinated recovery through incident tracking and ITIL practices.",
+  "42": "Falabella · Infrastructure & IT Security Analyst (GDI)",
+  "43": "2018–2021",
+  "44": "Monitored infrastructure and resolved security and operational incidents across six Latin American countries.",
+  "45": "Entel S.A. · IT Monitoring & Service Desk Operator",
+  "46": "2012–2016",
+  "47": "Monitored enterprise Unix and Windows environments, handled critical alerts, and escalated incidents to the responsible teams.",
+  "48": "Security infrastructure",
+  "49": "Local infrastructure security and AWS identity governance: professional experience, operational components, and upcoming integrations.",
+  "50": "Governance · Compliance",
+  "51": "Design & development",
+  "52": "ISO / GRC Platform",
+  "53": "Multi-tenant SaaS for ISO 27001/27701 controls, policies, evidence, and approval workflows. Designed around separation of duties, role-based access control (RBAC), and strict tenant isolation.",
+  "54": "SOC · Applied AI",
+  "55": "Architecture",
+  "56": "Multi-agent vSOC",
+  "57": "Virtual SOC architecture with multi-level analysis, log ingestion, human escalation, and strict per-tenant separation of sessions, evidence, tools, and data.",
+  "58": "Offensive security",
+  "59": "Design",
+  "61": "Authorized security-testing platform with target management, scope controls, auditable activity, and supervised assessment execution.",
+  "62": "SaaS · Automation",
+  "63": "Design & development",
+  "65": "Chilean tax-compliance platform covering SII-related workflows, RCV/F29, VAT, and operational reporting. Architecture based on TypeScript and PostgreSQL.",
+  "66": "Tech stack and tools",
+  "68": "Security & Resilience",
+  "69": "Infrastructure & DevOps",
+  "70": "Development & Data",
+  "71": "Education and languages",
+  "73": "Information Security and Systems Engineering · RAP program · 2025–2027 (in progress)",
+  "77": "Cybersecurity Technician · 2020–2022",
+  "79": "Computer Engineering · 2016–2019",
+  "81": "English Translation Studies · 2001–2004",
+  "82": "Languages",
+  "83": "Native Spanish · Professional working proficiency in English",
+  "84": "Let's connect",
+  "85": "Security, resilience, and technology focused on outcomes.",
+  "86": "Professional inquiries · Chile · References available upon request.",
+  "87": "Send email ↗",
+  "89": "© 2026 Francisco Miguel Inostroza Donoso · Professional portfolio",
+  "90": "Built with HTML + CSS · No trackers",
+  "100": "Applied artificial intelligence",
+  "101": "Hands-on design and development in a personal lab. A local implementation for querying my own code and documentation with grounded answers, access control, and traceable evidence.",
+  "102": "indexed files",
+  "103": "knowledge chunks",
+  "104": "logical duplicates",
+  "105": "reported passing tests",
+  "106": "RAG · Knowledge base",
+  "107": "Operational MVP",
+  "108": "End-to-end local RAG",
+  "109": "I developed the pipeline using Python 3.12, Ollama, PostgreSQL 17/pgvector, Docker Compose, and FastAPI. Hash-based incremental ingestion and transactional chunk replacement; 768-dimensional nomic-embed-text embeddings.",
+  "110": "Hybrid semantic and lexical retrieval with RRF fusion, reranking, and generation using Qwen 2.5 Coder 14B in the documented MVP. Answers cite repository, file, and line ranges.",
+  "111": "Two repositories indexed without errors. Authenticated API, API and database ports bound to loopback, secret filters, and read-only mounts. Documented HTTP 200 health checks and HTTP 401 rejection without credentials.",
+  "112": "Assistants · AI engineering",
+  "113": "Practical use and experimentation",
+  "114": "Daily AI and IDE integration",
+  "115": "Daily use of ChatGPT, Cursor, and Antigravity for diagnostics, Python development, code review, documentation, and test generation. Multi-agent experimentation for asynchronous analysis and technical review, with human oversight before deployment.",
+  "116": "Continue–RAG integration through SSH tunnels and an authenticated HTTP endpoint, with documented retrieval and HTTP 200 responses. Context engineering and specifications provide relevant evidence to the assistant.",
+  "117": "Pending: dynamic repository selection and isolation through a local adapter and manifest. MCP integration and tool calling remain subject to validation. The multi-agent vSOC is an architecture design.",
+  "118": "Results at the documented lab milestone. The MVP runs locally; systematic quality evaluation, ingestion automation, and backup restoration remain future phases.",
+  "119": "Applied AI",
+  "120": "Lab · Security",
+  "121": "Operational components",
+  "122": "Local perimeter and SOC",
+  "123": "Fedora firewall/router with firewalld, DHCP, DNS, VPN, and Suricata in IDS mode. Wazuh 4.14.6 core deployed with Docker: operational Manager, Indexer, and Dashboard, Tailscale access, and three containers with no restarts during the test.",
+  "124": "Pending: Wazuh agents, Suricata–Wazuh ingestion, Zabbix, and end-to-end recovery validation. An operational core server does not imply complete endpoint monitoring.",
+  "125": "Generative AI and RAG",
+  "200": "I work on four personal software and cybersecurity projects, supported by a local AI platform for programming, diagnostics, and technical review. Each project states its purpose and current stage.",
+  "201": "ISO / GRC",
+  "202": "Governance and compliance",
+  "203": "Multi-agent vSOC",
+  "204": "Security operations",
+  "205": "Ethikal Hacks",
+  "206": "Security assessment",
+  "207": "AVAKO",
+  "208": "Tax compliance",
+  "209": "The local AI platform supporting development",
+  "210": "I designed and implemented a local AI environment for software development and cybersecurity, integrated with coding assistants and running on Ollama. RAG supplies context from the code and recorded state of each project to support programming, diagnostics, and technical review.",
+  "211": "I developed the RAG in Python with PostgreSQL/pgvector, Docker Compose, and FastAPI. The pipeline scans repositories, excludes sensitive files and unnecessary content, splits code into chunks, and generates embeddings with nomic-embed-text. It combines semantic and keyword search with RRF and evidence selection using a local model. Answers retain repository, file, and line references.",
+  "212": "Updates are incremental: each run compares hashes, updates modified content, and skips unchanged files. I integrated Continue through an authenticated API and SSH tunnels. I designed active-project selection using manifests and a local adapter; implementation and automated ingestion remain pending.",
+  "213": "Daily use of ChatGPT, Cursor, and Antigravity for development, security analysis, code review, and test generation. Experimentation with multi-agent workflows, context engineering, and human oversight before deployment.",
+  "230": "Assistants and software engineering",
+  "231": "Practical application",
+  "232": "AI-assisted development and context engineering",
+  "233": "I use OpenAI tools, including GPT and Codex, to structure project context, analyze requirements and architectural decisions, and support implementation, diagnostics, and technical review. I organize work through specifications, constraints, and acceptance criteria to maintain continuity and traceability across tasks.",
+  "234": "Cursor, with Sonnet and Opus models, is my development environment for critical-scope tasks: code implementation and refactoring, security analysis, change review, and test generation. I provide repository context and define the scope of each intervention, validating results through technical review and tests before integration or deployment.",
+  "235": "I complement this workflow with the local RAG integrated with Continue and multi-agent experimentation for analysis and review. Model assistance is incorporated into an engineering process with change control and human oversight.",
+  "240": "AWS · Identity and governance",
+  "241": "Professional experience",
+  "242": "Multi-account governance and access automation",
+  "243": "Access administration and review in multi-account AWS environments using Organizations, IAM, and IAM Identity Center. Management of users, groups, roles, policies, and Permission Sets; SAML federation and temporary sessions with STS/AssumeRole.",
+  "244": "Applied knowledge of role-based and attribute-based access control —RBAC and ABAC—, Service Control Policies —SCPs—, and group-based permission assignments. Review of policy scope, effective permissions, and separation of responsibilities across accounts and functions.",
+  "245": "Use of Python, AWS CLI, and CloudShell to support audits of identities, memberships, assignments, and credentials; identify excessive permissions, obsolete access, and long-lived keys; and translate findings into remediation actions prioritized by risk and least privilege."
+};
+const original = Object.fromEntries(
+  Array.from(document.querySelectorAll('[data-i18n]'), el => [el.dataset.i18n, el.textContent])
+);
+const metadata = {
+  es: {
+    title: 'Francisco Inostroza | IA aplicada · Ciberseguridad · Cloud',
+    description: 'Francisco Miguel Inostroza Donoso. IA generativa y RAG local con Python, Ollama, PostgreSQL/pgvector y FastAPI; liderazgo TI, ciberseguridad y AWS.',
+    ogTitle: 'Francisco Inostroza | Inteligencia artificial y liderazgo TI',
+    ogDescription: 'Desarrollo práctico de RAG local, ingeniería asistida por IA, seguridad y gobierno de identidades AWS.',
+    mailSubject: 'Oportunidad profesional'
+  },
+  en: {
+    title: 'Francisco Inostroza | Applied AI · Cybersecurity · Cloud',
+    description: 'Francisco Miguel Inostroza Donoso. Generative AI and local RAG with Python, Ollama, PostgreSQL/pgvector, and FastAPI; cybersecurity and AWS leadership.',
+    ogTitle: 'Francisco Inostroza | Artificial Intelligence & IT Leadership',
+    ogDescription: 'Hands-on local RAG development, AI-assisted engineering, security, and AWS identity governance.',
+    mailSubject: 'Professional opportunity'
+  }
+};
+function setLanguage(lang) {
+  const current = lang === 'en' ? 'en' : 'es';
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const id = el.dataset.i18n;
+    el.textContent = (current === 'en' && en[id]) || original[id];
+  }
+  document.querySelector('.ai-metrics').setAttribute('aria-label', current === 'en' ? 'Personal projects' : 'Proyectos personales');
+  document.documentElement.lang = current;
+  document.title = metadata[current].title;
+  document.querySelector('meta[name="description"]').content = metadata[current].description;
+  document.querySelector('meta[property="og:title"]').content = metadata[current].ogTitle;
+  document.querySelector('meta[property="og:description"]').content = metadata[current].ogDescription;
+  for (const link of document.querySelectorAll('a[href^="mailto:"]')) {
+    link.href = 'mailto:fco.id@hotmail.com?subject=' + encodeURIComponent(metadata[current].mailSubject);
+  }
+  for (const button of document.querySelectorAll('.lang-switch button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === current));
+  }
+  try { localStorage.setItem('cv-language', current); } catch (_) { /* Private mode */ }
+}
+for (const button of document.querySelectorAll('.lang-switch button')) {
+  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+}
+let preference;
+try { preference = localStorage.getItem('cv-language'); } catch (_) { /* Private mode */ }
+const initial = preference === 'es' || preference === 'en'
+  ? preference : (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+setLanguage(initial);
+</script>
+</body>
+</html>
